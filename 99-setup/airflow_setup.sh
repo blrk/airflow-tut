@@ -8,7 +8,7 @@ pip install --upgrade setuptools wheel pandas graphviz apache-airflow-providers-
 
 # generate fernet token
 FERNET_KEY=$(python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())" 2>/dev/null || openssl rand -base64 32)
-cat <<EOF > /root/.env
+cat <<EOF > .env
 FERNET_KEY=${FERNET_KEY}
 AIRFLOW_UID=$(id -u)
 EOF
