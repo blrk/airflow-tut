@@ -9,7 +9,7 @@ source .venv/bin/activate
 pip install --upgrade setuptools wheel pandas graphviz apache-airflow-providers-postgres
 
 # Create postgres db container (if not already running)
-docker run -d --name airflow-postgres \
+docker run -d --name db \
   -e POSTGRES_PASSWORD='p@ssword!@123' \
   -p 5432:5432 \
   postgres:19.0
