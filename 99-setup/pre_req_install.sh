@@ -15,4 +15,4 @@ echo \
 # Install Docker Engine
 apt update
 apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```[cite: 1]
+```
