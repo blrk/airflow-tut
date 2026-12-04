@@ -1,5 +1,5 @@
 from airflow.sdk import dag, task
-from etl import transaction_asset
+from transactions_etl import transaction_asset
 import json
 
 @dag(
