@@ -14,4 +14,4 @@ def logical_date_dag():
 
     print_logical_date() >> print_logical_date_bash()
 
-logical_date_dag = logical_date_dag()
+logical_date_dag = logical_date_dag()   

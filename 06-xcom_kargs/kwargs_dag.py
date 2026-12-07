@@ -27,7 +27,7 @@ def kwargs_dag():
     @task.bash(retries=3, retry_delay=timedelta(seconds=5))
     def bash_task_with_xcom(**kwargs):
         # ti = kwargs['ti'] # You can't refer any python variable in bash task's bash_command. We can only use runtime variables using jinja templating. Yes, we can use f-strings if we want to refer any python variable.
-        my_var = "Ansh Lamba"
+        my_var = "RK Demo"
         return f"""
             echo "This is a {my_var} task!. The fetched data is {{ ti.xcom_pull(key='fetched_data', task_ids='fetch_data') }}"
         """
