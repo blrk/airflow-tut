@@ -26,13 +26,13 @@ def task_group_dag():
             return data
 
         # Define task dependencies within the group
-        [fetch_api() >> fetch_db() >> fetch_s3()]
+        fetch_api() >> fetch_db() >> fetch_s3()
 
     @task.python
     def process_data(ti):
-        api_data = ti.xcom_pull(task_ids='fetch_api', key='return_value')
-        db_data = ti.xcom_pull(task_ids='fetch_db', key='return_value')
-        s3_data = ti.xcom_pull(task_ids='fetch_s3', key='return_value')
+        api_data = ti.xcom_pull(task_ids='fetch_data_group.fetch_api', key='return_value')
+        db_data = ti.xcom_pull(task_ids='fetch_data_group.fetch_db', key='return_value')
+        s3_data = ti.xcom_pull(task_ids='fetch_data_group.fetch_s3', key='return_value')
 
         print("Processing API Data:", api_data)
         print("Processing DB Data:", db_data)
